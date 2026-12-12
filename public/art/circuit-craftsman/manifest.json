@@ -26,18 +26,18 @@
       "file": "branding/logo-small.webp",
       "width": 384,
       "height": 144,
-      "bytes": 56620,
-      "sha256": "ed3394b3037c25c3d565ed6e298bfe6de36a1fc7fba02b72763b5a504c9cc4aa",
+      "bytes": 31390,
+      "sha256": "3d089f9759d322b9e48eb7f58b57e1b937d5fb206b657406fbaf7e6d99d6e604",
       "transparent": true,
       "checks": {
-        "visiblePixels": 38040,
-        "transparentPixels": 17256,
-        "partialAlphaPixels": 2906,
+        "visiblePixels": 29975,
+        "transparentPixels": 25321,
+        "partialAlphaPixels": 6339,
         "edgeVisiblePixels": 0
       },
       "compression": {
         "mode": "lossless",
-        "sourceBytes": 95984,
+        "sourceBytes": 44312,
         "alphaChangedPixels": 0,
         "visibleRgbChangedPixels": 0
       }

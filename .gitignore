@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+out/
+.data/
+.DS_Store
+*.tsbuildinfo
+npm-debug.log*
+
+# OhMyGame editor caches and generated drafts; keep only the canvas asset list
+.ohmygame/*
+!.ohmygame/assets.json

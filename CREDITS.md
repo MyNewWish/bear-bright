@@ -6,13 +6,13 @@ third-party code and fonts retain the licenses listed below.
 
 ## Artwork and audio
 
-The 51 runtime WebP images in `public/art/circuit-craftsman/` and the design
+The 63 runtime WebP images in `public/art/circuit-craftsman/` and the design
 illustration in `assets/concept.webp` were created for the original game
 workspace. The supplied artwork includes generated images and normalized
 circuit tiles. The four `background-christmas-*` scenes are local ComfyUI
 FLUX.2 Klein edits of the original region backgrounds, and the five `apprentice-*`
 character poses (the bear handyman) are FLUX.2 Klein edits of the original
-pose sheets, keyed out locally to transparent lossless WebP. See the artwork manifest and README for file details.
+pose sheets, keyed out locally to transparent lossless WebP. The sixteen `background-map-*` scenes (maps 5–20) are local ComfyUI FLUX.2 Klein text-to-image generations of original genre-themed places. See the artwork manifest and README for file details.
 The catalog cover in `../../covers/circuit-craftsman.webp` is the promotional
 illustration supplied by the project owner as `output.webp`, resized to
 1280 pixels wide and compressed as WebP. No external artwork packs or

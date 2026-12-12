@@ -11,7 +11,7 @@ import { GameSession } from './game/session';
 import { isUnlocked, loadProgress, saveProgress, SKINS, totalStars, UNLOCK_CLEARS } from './game/save';
 import { score } from './game/rules';
 import type { Hint } from './game/solver';
-import { text, isLanguage, levelName, MODE_NAMES, TIER_NAMES, SKIN_NAMES, LANGUAGES } from './i18n';
+import { text, isLanguage, levelName, MODE_NAMES, MAP_NAMES, TIER_NAMES, SKIN_NAMES, LANGUAGES } from './i18n';
 import type { TextKey } from './i18n';
 import { mountSeason, seasonFor, SEASONS } from './season';
 import type { Season } from './season';
@@ -46,7 +46,11 @@ let displayedLanguage = '';
 const t = (key: TextKey, values?: Record<string, string | number>) => text(session.progress.language, key, values);
 const localizedLevel = () => levelName(session.progress.language, session.level);
 const MAX_STARS = LEVEL_COUNT * 3;
-const levelPlace = (index: number) => `${MODE_NAMES[session.progress.language][modeOf(index)]} · ${t('map', {map: mapOf(index) + 1})} / ${pad(index % MAP_LEVELS + 1)}`;
+const mapName = (map: number) => MAP_NAMES[session.progress.language][map];
+/** Map 1-4 reuse the region scenes (with Christmas variants); 5-20 have their own. */
+const mapArt = (map: number): ArtKey => map < 4 ? `${season === 'christmas' ? 'background-christmas' : 'background'}-${REGIONS[map].key}` as ArtKey : `background-map-${map + 1}` as ArtKey;
+const mapThumb = (map: number, className: string) => `<img class="${className}" src="${ART[mapArt(map)]}" alt="" draggable="false" decoding="async" loading="lazy" />`;
+const levelPlace = (index: number) => `${MODE_NAMES[session.progress.language][modeOf(index)]} · ${mapName(mapOf(index))} / ${pad(index % MAP_LEVELS + 1)}`;
 
 root.innerHTML = `
   <div class="game-shell">
@@ -196,7 +200,7 @@ function updateHud(): void {
   find<HTMLButtonElement>('#sound-button').innerHTML = icon(session.progress.muted ? VolumeX : Volume2);
   find<HTMLButtonElement>('#sound-button').title = t(session.progress.muted ? 'unmute' : 'mute');
   find<HTMLButtonElement>('#sound-button').setAttribute('aria-label', t(session.progress.muted ? 'unmute' : 'mute'));
-  find('.scene-backdrop').style.backgroundImage = `url("${ART[(season === 'christmas' ? `background-christmas-${region.key}` : `background-${region.key}`) as ArtKey]}")`;
+  find('.scene-backdrop').style.backgroundImage = `url("${ART[mapArt(mapOf(session.levelIndex))]}")`;
   root.style.setProperty('--region-accent', region.accent);
   host.setAttribute('aria-label', t('boardLabel', {size: level.size, count: session.circuit.lit.size}));
   const avatar = find<HTMLImageElement>('.level-avatar');
@@ -214,7 +218,7 @@ function renderLevels(): void {
     const start = base + map * MAP_LEVELS;
     const locked = !open(start);
     const label = locked ? t('mapLocked', {count: UNLOCK_CLEARS, map}) : t('cleared', {count: cleared(start, MAP_LEVELS)});
-    return `<button data-action="map" data-map="${map}" class="map-chip ${locked ? 'locked' : ''}" aria-pressed="${map === selectedMap}" ${locked ? 'disabled' : ''} title="${label}" aria-label="${t('map', {map: map + 1})}, ${label}">${picture(`thumbnail-${REGIONS[Math.floor(map / 5)].key}`, 'map-thumb')}<b>${t('map', {map: map + 1})}</b><span>${locked ? `${icon(Lock, 13)} ${UNLOCK_CLEARS}/${MAP_LEVELS}` : `${cleared(start, MAP_LEVELS)} / ${MAP_LEVELS}`}</span></button>`;
+    return `<button data-action="map" data-map="${map}" class="map-chip ${locked ? 'locked' : ''}" aria-pressed="${map === selectedMap}" ${locked ? 'disabled' : ''} title="${label}" aria-label="${mapName(map)}, ${label}">${mapThumb(map, 'map-thumb')}<b>${mapName(map)}</b><span>${locked ? `${icon(Lock, 13)} ${UNLOCK_CLEARS}/${MAP_LEVELS}` : `${cleared(start, MAP_LEVELS)} / ${MAP_LEVELS}`}</span></button>`;
   }).join('');
   const first = base + selectedMap * MAP_LEVELS;
   const cells = Array.from({length: MAP_LEVELS}, (_slot, slot) => {
@@ -226,7 +230,7 @@ function renderLevels(): void {
   }).join('');
   find('#level-screen').innerHTML = `<div class="selection-heading"><button class="icon-control selection-back" data-action="back-game" title="${t('backBoard')}" aria-label="${t('backBoard')}">${icon(ArrowLeft)}</button><h2>${t('levels')}</h2>${actionButton('continue', t('continue'), true)}</div>
     <div class="selection-body"><nav class="mode-tabs" aria-label="${t('levels')}">${modes}</nav><div class="map-strip">${maps}</div>
-    <section class="map-levels"><div class="district-header">${picture(`thumbnail-${REGIONS[Math.floor(selectedMap / 5)].key}`, 'district-thumb')}<h3>${MODE_NAMES[language][selectedMode]} · ${t('map', {map: selectedMap + 1})}</h3></div><div class="level-grid">${cells}</div></section></div>`;
+    <section class="map-levels"><div class="district-header">${mapThumb(selectedMap, 'district-thumb')}<h3>${MODE_NAMES[language][selectedMode]} · ${t('map', {map: selectedMap + 1})} · ${mapName(selectedMap)}</h3></div><div class="level-grid">${cells}</div></section></div>`;
   find('.map-strip [aria-pressed="true"]')?.scrollIntoView({block: 'nearest', inline: 'center'});
 }
 

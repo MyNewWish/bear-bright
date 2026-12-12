@@ -2,7 +2,7 @@
   "version": 2,
   "game": "Circuit Craftsman",
   "edition": "agent-case",
-  "assetCount": 51,
+  "assetCount": 63,
   "geometry": {
     "revision": 2,
     "textureSize": 256,
@@ -879,8 +879,8 @@
       "file": "runtime/background-street.webp",
       "width": 1536,
       "height": 1024,
-      "bytes": 296770,
-      "sha256": "e9d1375498c74195aa0ee55c80493275207fe1f5acd99fdc9b87854256cd9e00",
+      "bytes": 154912,
+      "sha256": "91f94f12df1fb233538f13a1bee798635976c1c12b6ebb64b6e56d72b0609c80",
       "transparent": false,
       "checks": {
         "visiblePixels": 1572864,
@@ -889,7 +889,8 @@
         "edgeVisiblePixels": 5116
       },
       "compression": {
-        "mode": "existing-webp"
+        "mode": "existing-webp",
+        "quality": 75
       }
     },
     {
@@ -899,8 +900,8 @@
       "file": "runtime/background-campus.webp",
       "width": 1536,
       "height": 1024,
-      "bytes": 267548,
-      "sha256": "f9d85f35d1584363254982d556bd219b3ec3f0b98688aabe23bad7190bdfd291",
+      "bytes": 131794,
+      "sha256": "36a7de7559ddd2dc906ac4ec10e8a605eb96f61b652786efd8f9cd4c2b57f9de",
       "transparent": false,
       "checks": {
         "visiblePixels": 1572864,
@@ -909,7 +910,8 @@
         "edgeVisiblePixels": 5116
       },
       "compression": {
-        "mode": "existing-webp"
+        "mode": "existing-webp",
+        "quality": 75
       }
     },
     {
@@ -919,8 +921,8 @@
       "file": "runtime/background-station.webp",
       "width": 1536,
       "height": 1024,
-      "bytes": 265198,
-      "sha256": "cb3c04fcb64b903918cab3f1e2f46f931417a41c35f269b2099657d9c1dffd81",
+      "bytes": 133996,
+      "sha256": "273f6a941cc432682bcda1a5a1601ba55ecdf2fb08053a179922620a53e5a0a7",
       "transparent": false,
       "checks": {
         "visiblePixels": 1572864,
@@ -929,7 +931,8 @@
         "edgeVisiblePixels": 5116
       },
       "compression": {
-        "mode": "existing-webp"
+        "mode": "existing-webp",
+        "quality": 75
       }
     },
     {
@@ -939,8 +942,8 @@
       "file": "runtime/background-square.webp",
       "width": 1536,
       "height": 1024,
-      "bytes": 298928,
-      "sha256": "513963b216751f151afb291ccc4ea5f5b531c2e3a1512c3421a3446da5da6e72",
+      "bytes": 153510,
+      "sha256": "4f2311b1cebf319fac91a9ecc28f07087eaaa2ac6cdf6adc857df747ee7c55c3",
       "transparent": false,
       "checks": {
         "visiblePixels": 1572864,
@@ -949,7 +952,8 @@
         "edgeVisiblePixels": 5116
       },
       "compression": {
-        "mode": "existing-webp"
+        "mode": "existing-webp",
+        "quality": 75
       }
     },
     {
@@ -1038,98 +1042,6 @@
         "mode": "lossy-webp",
         "quality": 82,
         "source": "ComfyUI flux2-klein-9b-edit of the region background"
-      }
-    },
-    {
-      "id": "thumbnail-street",
-      "name": "街角区域缩略图",
-      "category": "thumbnails",
-      "file": "thumbnails/thumbnail-street.webp",
-      "width": 256,
-      "height": 256,
-      "bytes": 107326,
-      "sha256": "35925a0dcbce69737f7c2d48f4b7b918167bd41670d04f7515f110174d28549f",
-      "transparent": false,
-      "checks": {
-        "visiblePixels": 65536,
-        "transparentPixels": 0,
-        "partialAlphaPixels": 0,
-        "edgeVisiblePixels": 1020
-      },
-      "compression": {
-        "mode": "lossless",
-        "sourceBytes": 145025,
-        "alphaChangedPixels": 0,
-        "visibleRgbChangedPixels": 0
-      }
-    },
-    {
-      "id": "thumbnail-campus",
-      "name": "校园区域缩略图",
-      "category": "thumbnails",
-      "file": "thumbnails/thumbnail-campus.webp",
-      "width": 256,
-      "height": 256,
-      "bytes": 99332,
-      "sha256": "5cdb62f453f3dc68190beceb3fafa95bd6552781ce9883be01b6c37f6e5d14b0",
-      "transparent": false,
-      "checks": {
-        "visiblePixels": 65536,
-        "transparentPixels": 0,
-        "partialAlphaPixels": 0,
-        "edgeVisiblePixels": 1020
-      },
-      "compression": {
-        "mode": "lossless",
-        "sourceBytes": 140552,
-        "alphaChangedPixels": 0,
-        "visibleRgbChangedPixels": 0
-      }
-    },
-    {
-      "id": "thumbnail-station",
-      "name": "车站区域缩略图",
-      "category": "thumbnails",
-      "file": "thumbnails/thumbnail-station.webp",
-      "width": 256,
-      "height": 256,
-      "bytes": 100108,
-      "sha256": "ec8ccc8d329c480fcc424ca2e97660c7ad43ffc389b5b98e6ab3c078a8a8d888",
-      "transparent": false,
-      "checks": {
-        "visiblePixels": 65536,
-        "transparentPixels": 0,
-        "partialAlphaPixels": 0,
-        "edgeVisiblePixels": 1020
-      },
-      "compression": {
-        "mode": "lossless",
-        "sourceBytes": 145695,
-        "alphaChangedPixels": 0,
-        "visibleRgbChangedPixels": 0
-      }
-    },
-    {
-      "id": "thumbnail-square",
-      "name": "广场区域缩略图",
-      "category": "thumbnails",
-      "file": "thumbnails/thumbnail-square.webp",
-      "width": 256,
-      "height": 256,
-      "bytes": 99234,
-      "sha256": "6014e72697a938d0a7c728af028f740ddf9fa37a5569f93ba4d0a50cf93a076a",
-      "transparent": false,
-      "checks": {
-        "visiblePixels": 65536,
-        "transparentPixels": 0,
-        "partialAlphaPixels": 0,
-        "edgeVisiblePixels": 1020
-      },
-      "compression": {
-        "mode": "lossless",
-        "sourceBytes": 139113,
-        "alphaChangedPixels": 0,
-        "visibleRgbChangedPixels": 0
       }
     },
     {
@@ -1337,6 +1249,358 @@
         "sourceBytes": 25296,
         "alphaChangedPixels": 0,
         "visibleRgbChangedPixels": 0
+      }
+    },
+    {
+      "id": "background-map-5",
+      "name": "糖果乐园背景",
+      "category": "runtime",
+      "file": "runtime/background-map-5.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 93382,
+      "sha256": "bbe7b6ac3ffe3d476220c6bde2ae695dbe4b13a755195d7b5eb591d6bdbc5a60",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-6",
+      "name": "像素城堡背景",
+      "category": "runtime",
+      "file": "runtime/background-map-6.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 164098,
+      "sha256": "6873f3bd804515b21c1fe9cb9d3148d1abd173f91fa9e1954680d3c7fdefe725",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-7",
+      "name": "蘑菇森林背景",
+      "category": "runtime",
+      "file": "runtime/background-map-7.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 77504,
+      "sha256": "7d76ef6164d407cd9e586d1f7b586de3b90ff379519e8e3e9f827b9e8bfec7db",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-8",
+      "name": "海盗湾背景",
+      "category": "runtime",
+      "file": "runtime/background-map-8.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 90260,
+      "sha256": "5d57581ad0163c712581b108970d76170586159735aea6973cb2032d210dd024",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-9",
+      "name": "沙漠绿洲背景",
+      "category": "runtime",
+      "file": "runtime/background-map-9.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 69088,
+      "sha256": "4ed56759611ca5acc86cd4c9ca5b6dd2a3a76b114973f07a19af2dfdbff30210",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-10",
+      "name": "冰雪王国背景",
+      "category": "runtime",
+      "file": "runtime/background-map-10.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 79856,
+      "sha256": "da9bcecd061063846c3ede96e870a78aed809dff05735b84f71dfc1c4a456439",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-11",
+      "name": "珊瑚海底背景",
+      "category": "runtime",
+      "file": "runtime/background-map-11.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 100064,
+      "sha256": "04f21b16f101b636bdf145eb2c82fe3d8153e9b70a43c4604aa090cea79b986d",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-12",
+      "name": "恐龙山谷背景",
+      "category": "runtime",
+      "file": "runtime/background-map-12.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 117866,
+      "sha256": "72a4d9e5b62aba3efc4184e3bf1fd9023cec9d1a13bab67a96f77d022e320941",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-13",
+      "name": "霓虹都市背景",
+      "category": "runtime",
+      "file": "runtime/background-map-13.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 119784,
+      "sha256": "40d7f306dd9541c1990f9c06ce19b673be69c0e992257955b9db6b0cbe9f1d3f",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-14",
+      "name": "幽灵庄园背景",
+      "category": "runtime",
+      "file": "runtime/background-map-14.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 81062,
+      "sha256": "ad9daae56fa8949116e91aecbc1b85908e5d6bfdf1c1ceff3ecb250bc51af8c7",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-15",
+      "name": "天空浮岛背景",
+      "category": "runtime",
+      "file": "runtime/background-map-15.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 80378,
+      "sha256": "43266a969a6bffde625a054a6b78310686b81192eda58cd97949bd6122ffb396",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-16",
+      "name": "竹林古寺背景",
+      "category": "runtime",
+      "file": "runtime/background-map-16.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 164224,
+      "sha256": "f8afb43ee6bc34dd54ef236e3768130b30d96ae096ac9967be872515afdf6468",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-17",
+      "name": "蒸汽工坊背景",
+      "category": "runtime",
+      "file": "runtime/background-map-17.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 120210,
+      "sha256": "801b175a333218d852b5a38c894f2623b6937149a7fbf2dc220bb9c491f5d30d",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-18",
+      "name": "火山熔炉背景",
+      "category": "runtime",
+      "file": "runtime/background-map-18.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 87684,
+      "sha256": "b4841a844eb6d03b42463ebdae178c4ca0860cfef3836090f702f6dbd629b5cb",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-19",
+      "name": "太空站背景",
+      "category": "runtime",
+      "file": "runtime/background-map-19.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 103896,
+      "sha256": "d48f5aa58c6d9ae176a70256efbd581e7e788fc205faddd8d9b53390df1c66fd",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
+      }
+    },
+    {
+      "id": "background-map-20",
+      "name": "彩虹王国背景",
+      "category": "runtime",
+      "file": "runtime/background-map-20.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 67802,
+      "sha256": "31336c229493fcd90ea10198511fef28f03ee2f91aaf96235a047d0695c31bc3",
+      "transparent": false,
+      "checks": {
+        "visiblePixels": 1572864,
+        "transparentPixels": 0,
+        "partialAlphaPixels": 0,
+        "edgeVisiblePixels": 0
+      },
+      "compression": {
+        "mode": "lossy-webp",
+        "quality": 75,
+        "source": "ComfyUI flux2-klein-txt2img"
       }
     }
   ]

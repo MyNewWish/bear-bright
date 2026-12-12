@@ -57,6 +57,11 @@ export const ENGLISH_LEVEL_NAMES = [
 export const MODE_NAMES: Record<Language, readonly string[]> = {
   en: ['Adventure', 'Easy', 'Medium', 'Hard', 'Hardest'], zh: ['冒险', '简单', '中等', '困难', '极难'],
 };
+/** One name per map; every mode shares the same 20 places. */
+export const MAP_NAMES: Record<Language, readonly string[]> = {
+  en: ['Lamplight Street', 'Campus Lane', 'Old Station', 'Town Square', 'Candy Land', 'Pixel Castle', 'Mushroom Forest', 'Pirate Cove', 'Desert Oasis', 'Ice Kingdom', 'Coral Reef', 'Dino Valley', 'Neon City', 'Haunted Manor', 'Sky Islands', 'Bamboo Temple', 'Steam Works', 'Volcano Forge', 'Space Station', 'Rainbow Kingdom'],
+  zh: ['暖灯街角', '校园小路', '老车站', '小镇广场', '糖果乐园', '像素城堡', '蘑菇森林', '海盗湾', '沙漠绿洲', '冰雪王国', '珊瑚海底', '恐龙山谷', '霓虹都市', '幽灵庄园', '天空浮岛', '竹林古寺', '蒸汽工坊', '火山熔炉', '太空站', '彩虹王国'],
+};
 export const TIER_NAMES: Record<Language, readonly string[]> = {
   en: MODE_NAMES.en.slice(1), zh: MODE_NAMES.zh.slice(1),
 };

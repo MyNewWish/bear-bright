@@ -65,3 +65,10 @@ Canvas 保留原设计正文与概念图，以及灯泡、管道、设置框、�
 压缩后在 `1280×800`、`390×844`、`360×640`、`844×390` 四个浏览器视口实测并截图，检查四区域、设置、双语和棋盘；鼠标 5 步通关第 11 关、触控 2 步通关第 1 关，均获得三星。完整范围记录在素材验证文件中。
 
 未逐关人工通关，未进行移动真机、扬声器听音或发布托管测试。构建保留 `logic-solver` 上游 `eval` 和 Phaser 大分包提示，均不阻断构建。开发测试桥和跳关入口不会进入生产构建。
+
+## Credits and license
+
+Bear Bright is a modified version of
+[Circuit Craftsman](https://github.com/WhiteTowerAI/ohmygame-examples/tree/main/web-game/circuit-craftsman),
+made with OhMyGame, and is licensed under the Apache License 2.0 (`LICENSE`).
+See `CREDITS.md` for the list of changes and bundled third-party licenses.

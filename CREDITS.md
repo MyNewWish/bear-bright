@@ -1,7 +1,12 @@
 # Asset and Code Credits
 
-This example was imported from the Circuit Craftsman OhMyGame workspace.
-Game code is distributed under this repository's Apache License 2.0. Bundled
+Bear Bright is a modified version of
+[Circuit Craftsman](https://github.com/WhiteTowerAI/ohmygame-examples/tree/main/web-game/circuit-craftsman)
+from WhiteTowerAI's ohmygame-examples, made with OhMyGame. Thanks to its authors.
+The original and this derivative are distributed under the Apache License 2.0
+(see `LICENSE`). Changes from the original include the rename to Bear Bright,
+the bear character, seasonal and per-map backgrounds, 5000 generated levels in
+five modes with map unlocking, and new logos. Bundled
 third-party code and fonts retain the licenses listed below.
 
 ## Artwork and audio

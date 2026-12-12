@@ -16,7 +16,7 @@ const en = {
   sound: 'Game Sound', motion: 'Reduce Motion', on: 'On', off: 'Off', backGame: 'Back to Game',
   language: 'Language', initialSkin: 'Default', starPrice: '{count} stars',
   skinLocked: 'Requires {count} stars', selected: 'Selected', locked: 'Locked',
-  levelLabel: 'Level {level}: {name}, {status}', continue: 'Continue', map: 'Map {map}', mapLocked: 'Clear {count}/50 in Map {map} to open', cleared: '{count} cleared', boardLabel: 'Circuit board, {size} by {size}, {count} lights on',
+  levelLabel: 'Level {level}: {name}, {status}', continue: 'Continue', credit: 'Made with {ohmygame} · Based on {original} (Apache‑2.0), thanks!', map: 'Map {map}', mapLocked: 'Clear {count}/50 in Map {map} to open', cleared: '{count} cleared', boardLabel: 'Circuit board, {size} by {size}, {count} lights on',
 };
 export type TextKey = keyof typeof en;
 const zh: Record<TextKey, string> = {
@@ -32,7 +32,7 @@ const zh: Record<TextKey, string> = {
   sound: '游戏声音', motion: '减少动画', on: '开启', off: '关闭', backGame: '返回游戏',
   language: '语言', initialSkin: '初始外观', starPrice: '{count} 星',
   skinLocked: '需要 {count} 星', selected: '已选用', locked: '未解锁',
-  levelLabel: '第{level}关 {name}，{status}', continue: '继续', map: '地图 {map}', mapLocked: '地图 {map} 通关 {count}/50 后开启', cleared: '已通关 {count}', boardLabel: '电路棋盘，{size}行{size}列，{count}盏已点亮',
+  levelLabel: '第{level}关 {name}，{status}', continue: '继续', credit: '由 {ohmygame} 制作 · 基于 {original}（Apache‑2.0），致谢！', map: '地图 {map}', mapLocked: '地图 {map} 通关 {count}/50 后开启', cleared: '已通关 {count}', boardLabel: '电路棋盘，{size}行{size}列，{count}盏已点亮',
 };
 export const TEXT: Record<Language, Record<TextKey, string>> = { en, zh };
 export function text(language: Language, key: TextKey, values: Record<string, string | number> = {}): string {

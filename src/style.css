@@ -171,6 +171,8 @@ h1, h2, h3, p { margin: 0; }
 .language-options button:hover { filter: brightness(1.05); }
 .settings-actions { display: flex; justify-content: center; padding-top: 18px; }
 .settings-actions .action-button { width: 156px; height: 52px; font-size: 15px; }
+.settings-credit { position: absolute; left: 0; right: 0; top: calc(100% + 8px); margin: 0; font-size: 12px; line-height: 1.4; text-align: center; color: #fff; text-shadow: 0 1px 2px #0009; }
+.settings-credit a { color: #ffe28a; font-weight: 700; }
 .skins-dialog { width: min(100%, 540px); }
 .skins-dialog .dialog-heading { margin-bottom: 15px; }
 .workshop-stars { display: flex; gap: 5px; align-items: center; margin-bottom: 22px; color: #7b92a6; font-size: 12px; }

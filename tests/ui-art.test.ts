@@ -19,7 +19,7 @@ test('settings frame preserves transparent exterior, opaque ice-blue face and na
 });
 
 test('graded backgrounds and settings share runtime WebP files with the compact Canvas', () => {
-  const canvas = JSON.parse(read('canvas/assets.json')).assets;
+  const canvas = JSON.parse(read('.ohmygame/assets.json')).assets;
   const manifest = JSON.parse(read('public/art/circuit-craftsman/manifest.json'));
   assert.equal(canvas['ui-v3-final-settings-panel'].path, `public/art/circuit-craftsman/${ART_FILES['settings-panel']}`);
   for (const key of ['street', 'campus', 'station', 'square'] as const) {

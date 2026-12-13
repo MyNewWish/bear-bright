@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path: string) => readFileSync(resolve(root, path));
 
 test('case retains only runtime artwork and a compressed concept, with no historical source trees', () => {
-  const assets = JSON.parse(read('canvas/assets.json').toString()).assets;
+  const assets = JSON.parse(read('.ohmygame/assets.json').toString()).assets;
   const runtime = new Set(Object.values(ART_FILES).map(path => `public/art/circuit-craftsman/${path}`));
   for (const asset of Object.values(assets) as { path: string }[]) {
     assert(runtime.has(asset.path) || asset.path === 'assets/concept.webp', asset.path);

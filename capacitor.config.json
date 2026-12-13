@@ -1,0 +1,6 @@
+{
+  "appId": "com.mynewwish.bearbright",
+  "appName": "Bear Bright",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#eaf5ff" }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bear Bright</string>
+    <string name="title_activity_main">Bear Bright</string>
+    <string name="package_name">com.mynewwish.bearbright</string>
+    <string name="custom_url_scheme">com.mynewwish.bearbright</string>
+</resources>

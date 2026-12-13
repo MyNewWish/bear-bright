@@ -1,8 +1,12 @@
 # Bear Bright: Agent Guide
 
-A standalone Phaser 3 circuit puzzle game with 40 authored levels in four
-regions. Rotate tiles clockwise to connect the power source to every bulb.
-The interface defaults to English and can switch to Chinese in Settings.
+A standalone Phaser 3 circuit puzzle game with 5,000 levels: 5 difficulty
+modes (Adventure, Easy, Medium, Hard, Hardest) × 20 maps × 50 levels. The
+first 40 Adventure levels are handmade; the rest come from a seeded generator,
+so every player gets the same boards. Clearing 45 of 50 levels in a map opens
+the next map in that mode. Rotate tiles clockwise to connect the power source
+to every bulb. The interface defaults to English and can switch to Chinese in
+Settings.
 
 ## Run and check
 
@@ -24,7 +28,9 @@ they report skips when it is absent.
 
 | Area | Files |
 | --- | --- |
-| Level definitions and reference solutions | `src/game/levels.ts` |
+| Handmade levels, seeded generator, modes and maps | `src/game/levels.ts` |
+| Mode, map and level names | `src/i18n.ts` |
+| Date-based seasonal decorations | `src/season.ts` |
 | Ports, connectivity and star scoring | `src/game/rules.ts` |
 | Rotations, undo, hints and screen state | `src/game/session.ts` |
 | Progress, settings and unlocked skins | `src/game/save.ts` |
@@ -61,9 +67,11 @@ they report skips when it is absent.
 
 Check rotations, undo, restart, hints, victory, level selection, language and
 settings at desktop and mobile sizes. In development,
-`?playtest=1&level=11` loads a transient attempt without persisting changes;
+`?playtest=1&level=11` (a 1-based global level number) loads a transient attempt without persisting changes;
 `window.__OHMYGAME_PLAYTEST__.snapshot()` exposes state and layout, and
 `reset()` restarts the current level. These hooks are excluded from production.
 
-Tests cover all 40 reference solutions, hints, scoring, save validation,
-translations, asset hashes, geometry and Canvas references.
+Tests cover solvability and difficulty sizing of all 5,000 levels, the 40
+handmade reference solutions, Adventure ramping, map unlocking, hints,
+scoring, save validation, seasons, translations, asset hashes, geometry and
+Canvas references.

@@ -9,7 +9,6 @@ import { startBoard } from './board';
 import { REGIONS, MODES, MAPS, MAP_LEVELS, MODE_LEVELS, LEVEL_COUNT, modeOf, mapOf, tierOf } from './game/levels';
 import { GameSession } from './game/session';
 import { isUnlocked, loadProgress, saveProgress, SKINS, totalStars, UNLOCK_CLEARS } from './game/save';
-import { score } from './game/rules';
 import type { Hint } from './game/solver';
 import { text, isLanguage, levelName, MODE_NAMES, MAP_NAMES, TIER_NAMES, SKIN_NAMES, LANGUAGES } from './i18n';
 import type { TextKey } from './i18n';
@@ -82,7 +81,7 @@ root.innerHTML = `
         <div class="status-bar">
           <div class="step-counter"><span data-i18n="moves">${t('moves')}</span><b id="moves">00</b></div>
           <div class="lamp-counter" aria-live="polite">${icon(Lightbulb, 19)}<span id="bulbs">0 / 1</span><span class="lamp-label" data-i18n="lit">${t('lit')}</span></div>
-          <div class="attempt-stars" id="attempt-stars">${stars(3)}</div>
+          <div class="attempt-stars" id="attempt-stars">${stars(0)}</div>
         </div>
         <div class="board-frame"><span class="frame-screw screw-tl"></span><span class="frame-screw screw-tr"></span><span class="frame-screw screw-bl"></span><span class="frame-screw screw-br"></span><div id="board-host" tabindex="0" role="application" aria-label="${t('boardLabel', {size: session.level.size, count: 0})}"></div></div>
         <div class="game-toolbar" data-i18n-label="levelActions" aria-label="${t('levelActions')}">
@@ -215,7 +214,8 @@ function updateHud(): void {
   find('#bulbs').textContent = `${session.circuit.lit.size} / ${level.goals.length}`;
   find('.lamp-counter').classList.toggle('all-lit', session.phase === 'won');
   find('#reference-value').textContent = `≤ ${level.reference}${session.progress.language === 'zh' ? ' 步' : ''}`;
-  find('#attempt-stars').innerHTML = stars(score(session.moves, level.reference, session.usedHint));
+  // Shows the level's best record: gray until first cleared, then the best stars earned (updated on win).
+  find('#attempt-stars').innerHTML = stars(session.progress.stars[session.levelIndex]);
   find<HTMLButtonElement>('#undo-button').disabled = !session.active || session.history.length === 0;
   find<HTMLButtonElement>('#hint-button').disabled = !session.active || session.hintBusy;
   find('#hint-label').textContent = t(session.hintBusy ? 'computing' : 'hint');

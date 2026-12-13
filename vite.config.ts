@@ -2,6 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { defineConfig } from 'vite';
 import { ART_FILES } from './src/art-files';
 
+/** Site-level files in public/ that index.html and crawlers request from the site root. */
+const SITE_FILES = ['favicon.ico', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'site.webmanifest', 'og-image.jpg', 'robots.txt', 'sitemap.xml'];
+
 export default defineConfig(({ command }) => ({
   base: './',
   publicDir: command === 'serve' ? 'public' : false,
@@ -10,6 +13,9 @@ export default defineConfig(({ command }) => ({
     name: 'circuit-runtime-art',
     apply: 'build',
     async generateBundle() {
+      for (const file of SITE_FILES) {
+        this.emitFile({ type: 'asset', fileName: file, source: await readFile(`public/${file}`) });
+      }
       for (const file of new Set(Object.values(ART_FILES))) {
         this.emitFile({ type: 'asset', fileName: `art/circuit-craftsman/${file}`, source: await readFile(`public/art/circuit-craftsman/${file}`) });
       }

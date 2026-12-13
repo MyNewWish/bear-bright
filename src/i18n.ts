@@ -17,6 +17,8 @@ const en = {
   language: 'Language', initialSkin: 'Default', starPrice: '{count} stars',
   skinLocked: 'Requires {count} stars', selected: 'Selected', locked: 'Locked',
   levelLabel: 'Level {level}: {name}, {status}', continue: 'Continue', credit: 'Made with {ohmygame} · Based on {original} (Apache‑2.0), thanks!', map: 'Map {map}', mapLocked: 'Clear {count}/50 in Map {map} to open', cleared: '{count} cleared', boardLabel: 'Circuit board, {size} by {size}, {count} lights on',
+  share: 'Share', shareText: 'Light up the town in Bear Bright, a free circuit puzzle game with 5,000 levels!', linkCopied: 'Link copied',
+  sourceCode: 'Source code on GitHub', pageTitle: 'Bear Bright – Free Circuit Puzzle Game | 5,000 Levels',
 };
 export type TextKey = keyof typeof en;
 const zh: Record<TextKey, string> = {
@@ -33,6 +35,8 @@ const zh: Record<TextKey, string> = {
   language: '语言', initialSkin: '初始外观', starPrice: '{count} 星',
   skinLocked: '需要 {count} 星', selected: '已选用', locked: '未解锁',
   levelLabel: '第{level}关 {name}，{status}', continue: '继续', credit: '由 {ohmygame} 制作 · 基于 {original}（Apache‑2.0），致谢！', map: '地图 {map}', mapLocked: '地图 {map} 通关 {count}/50 后开启', cleared: '已通关 {count}', boardLabel: '电路棋盘，{size}行{size}列，{count}盏已点亮',
+  share: '分享', shareText: '来《小熊点灯》点亮小镇吧！免费电路解谜游戏，5000 个关卡！', linkCopied: '链接已复制',
+  sourceCode: 'GitHub 源代码', pageTitle: '小熊点灯 – 免费电路解谜游戏 | 5000 关',
 };
 export const TEXT: Record<Language, Record<TextKey, string>> = { en, zh };
 export function text(language: Language, key: TextKey, values: Record<string, string | number> = {}): string {

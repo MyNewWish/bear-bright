@@ -1,6 +1,6 @@
 import './fonts.css';
 import './style.css';
-import { createElement, Volume2, VolumeX, Shirt, X, ArrowLeft, ArrowRight, Check, Lock, Lightbulb, Sparkles, Languages } from 'lucide';
+import { createElement, Volume2, VolumeX, Shirt, X, ArrowLeft, ArrowRight, Check, Lock, Lightbulb, Sparkles, Languages, Share2, Github } from 'lucide';
 import type { IconNode } from 'lucide';
 import { ART } from './assets';
 import type { ArtKey } from './assets';
@@ -20,6 +20,8 @@ const icon = (node: IconNode, size = 22) => createElement([node[0], { ...node[1]
 const picture = (key: ArtKey, className = '', alt = '') => `<img class="${className}" src="${ART[key]}" alt="${alt}" draggable="false" decoding="async" />`;
 const stars = (count: number, className = '') => `<span class="star-line ${className}">${[1,2,3].map((star) => picture(star <= count ? 'star-earned' : 'star-empty')).join('')}</span>`;
 const pad = (value: number) => String(value).padStart(2, '0');
+const SITE_URL = 'https://bearbright.mynewwish.com/';
+const REPO_URL = 'https://github.com/MyNewWish/bear-bright';
 const root = document.getElementById('app')!;
 root.style.setProperty('--results-image', `url("${ART['results-panel']}")`);
 root.style.setProperty('--settings-image', `url("${ART['settings-panel']}")`);
@@ -59,6 +61,8 @@ root.innerHTML = `
       <div class="brand">${picture(session.progress.language === 'en' ? 'logo-small-en' : 'logo-small', 'brand-logo', t('gameTitle'))}</div>
       <nav class="global-controls" data-i18n-label="gameSettings" aria-label="${t('gameSettings')}">
         <span class="star-bank" data-i18n-label="stars" title="${t('stars')}">${picture('star-earned')}<b id="star-total">0</b><span class="bank-max">/${MAX_STARS}</span></span>
+        <button class="icon-control" data-action="share" data-i18n-label="share" title="${t('share')}" aria-label="${t('share')}">${icon(Share2)}</button>
+        <a class="icon-control github-control" href="${REPO_URL}" target="_blank" rel="noopener" data-i18n-label="sourceCode" title="${t('sourceCode')}" aria-label="${t('sourceCode')}">${icon(Github)}</a>
         <button class="icon-control" data-action="skins" data-i18n-label="workshop" title="${t('workshop')}" aria-label="${t('workshop')}">${icon(Shirt)}</button>
         <button class="icon-control" id="sound-button" data-action="sound" title="${t('mute')}" aria-label="${t('mute')}">${icon(Volume2)}</button>
         <button class="icon-control settings-control" data-action="settings" data-i18n-label="settings" title="${t('settings')}" aria-label="${t('settings')}">${picture('button-settings')}</button>
@@ -105,6 +109,25 @@ const host = find('#board-host');
 const seasonOverride = query.get('season');
 const season: Season = SEASONS.includes(seasonOverride as Season) ? seasonOverride as Season : seasonFor(new Date());
 mountSeason(find('.game-shell'), find('.topbar'), season);
+
+/** Uses the native share sheet where available, otherwise copies the public URL. */
+async function shareGame(): Promise<void> {
+  const data = { title: t('gameTitle'), text: t('shareText'), url: SITE_URL };
+  if (navigator.share && navigator.canShare?.(data) !== false) {
+    try {
+      await navigator.share(data);
+      return;
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(SITE_URL);
+    toast(t('linkCopied'));
+  } catch {
+    toast(SITE_URL);
+  }
+}
 
 function toast(message: string): void {
   const element = root.querySelector<HTMLElement>('#toast');
@@ -165,7 +188,7 @@ function syncLanguage(): void {
   if (displayedLanguage === language) return;
   displayedLanguage = language;
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
-  document.title = t('gameTitle');
+  document.title = t('pageTitle');
   for (const element of root.querySelectorAll<HTMLElement>('[data-i18n]')) element.textContent = t(element.dataset.i18n as TextKey);
   for (const element of root.querySelectorAll<HTMLElement>('[data-i18n-label]')) {
     const label = t(element.dataset.i18nLabel as TextKey);
@@ -282,7 +305,7 @@ function renderOverlay(): void {
       <label class="setting-row"><span>${icon(Sparkles, 25)}${t('motion')}</span><span class="setting-control"><span class="setting-state">${t(session.progress.reducedMotion ? 'on' : 'off')}</span><span class="switch"><input type="checkbox" role="switch" data-setting="motion" aria-label="${t('motion')}" ${session.progress.reducedMotion ? 'checked' : ''} /><i aria-hidden="true"></i></span></span></label>
       <div class="setting-row language-row"><span>${icon(Languages, 25)}${t('language')}</span><div class="language-options" role="group" aria-label="${t('language')}">${LANGUAGES.map(language => `<button data-action="language" data-language="${language}" lang="${language === 'zh' ? 'zh-CN' : 'en'}" aria-pressed="${session.progress.language === language}">${language === 'en' ? 'English' : '中文'}</button>`).join('')}</div></div>
       <div class="settings-actions">${actionButton('close', t(session.screen === 'game' ? 'backGame' : 'backLevels'), true)}</div></div>
-      <p class="settings-credit">${t('credit', {ohmygame: '<a href="https://github.com/WhiteTowerAI/ohmygame-examples" target="_blank" rel="noopener">OhMyGame</a>', original: '<a href="https://github.com/WhiteTowerAI/ohmygame-examples/tree/main/web-game/circuit-craftsman" target="_blank" rel="noopener">Circuit Craftsman</a>'})}</p>`;
+      <p class="settings-credit">${t('credit', {ohmygame: '<a href="https://github.com/WhiteTowerAI/ohmygame-examples" target="_blank" rel="noopener">OhMyGame</a>', original: '<a href="https://github.com/WhiteTowerAI/ohmygame-examples/tree/main/web-game/circuit-craftsman" target="_blank" rel="noopener">Circuit Craftsman</a>'})}<br><a class="source-link" href="${REPO_URL}" target="_blank" rel="noopener">${icon(Github, 13)}${t('sourceCode')}</a></p>`;
   } else {
     title = t('workshop');
     className = 'skins-dialog';
@@ -377,6 +400,7 @@ root.addEventListener('click', (event) => {
     case 'sound': session.setMuted(!session.progress.muted); break;
     case 'skins': session.setOverlay('skins'); break;
     case 'settings': session.setOverlay('settings'); break;
+    case 'share': void shareGame(); break;
     case 'skin': session.setSkin(button.dataset.skin!); break;
     case 'language': if (isLanguage(button.dataset.language)) session.setLanguage(button.dataset.language); break;
     case 'close': session.setOverlay(null); break;

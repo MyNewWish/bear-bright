@@ -1,0 +1,13 @@
+{
+  "name": "Bear Bright",
+  "short_name": "Bear Bright",
+  "description": "A cozy circuit puzzle game with 5,000 free levels.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#244765",
+  "theme_color": "#244765",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

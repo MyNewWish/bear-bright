@@ -11,7 +11,8 @@ export class GameAudio {
         this.master.gain.value = this.muted ? 0 : 0.18;
         this.master.connect(this.context.destination);
       }
-      if (this.context.state === 'suspended') void this.context.resume().catch(() => {});
+      // iOS also uses 'interrupted', after a phone call or a switch to another app.
+      if (this.context.state !== 'running') void this.context.resume().catch(() => {});
     } catch { /* Audio is optional when a browser blocks it. */ }
   }
 

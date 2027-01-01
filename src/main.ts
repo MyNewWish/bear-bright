@@ -9,6 +9,7 @@ import { startBoard } from './board';
 import { REGIONS, MODES, MAPS, MAP_LEVELS, MODE_LEVELS, LEVEL_COUNT, modeOf, mapOf, tierOf } from './game/levels';
 import { GameSession } from './game/session';
 import { isUnlocked, loadProgress, saveProgress, SKINS, totalStars, UNLOCK_CLEARS } from './game/save';
+import { backUpSave, restoreSave } from './native-save';
 import type { Hint } from './game/solver';
 import { text, isLanguage, levelName, MODE_NAMES, MAP_NAMES, TIER_NAMES, SKIN_NAMES, LANGUAGES } from './i18n';
 import type { TextKey } from './i18n';
@@ -28,7 +29,9 @@ const query = new URLSearchParams(location.search);
 const transient = import.meta.env.DEV && query.get('playtest') === '1';
 let storageWarning = false;
 const audio = new GameAudio();
+await restoreSave();
 const session = new GameSession(loadProgress(), (progress) => {
+  backUpSave(progress);
   if (!saveProgress(progress) && !storageWarning) {
     storageWarning = true;
     toast(t('storageError'));
@@ -141,7 +144,11 @@ function sizeBoard(): void {
   const height = root.clientHeight;
   const mobile = width < 980;
   const shortFrame = height <= 560 && width > 540;
-  const side = Math.max(120, Math.floor(Math.min(560, width - (shortFrame ? 248 : mobile ? 32 : 540), height - (shortFrame ? 70 : mobile ? 280 : 326))));
+  // The breakpoints follow the whole screen, like the CSS; the board must fit inside the notch and home indicator.
+  const safe = getComputedStyle(find('.game-shell'));
+  const safeWidth = width - parseFloat(safe.paddingLeft) - parseFloat(safe.paddingRight);
+  const safeHeight = height - parseFloat(safe.paddingTop) - parseFloat(safe.paddingBottom);
+  const side = Math.max(120, Math.floor(Math.min(560, safeWidth - (shortFrame ? 248 : mobile ? 32 : 540), safeHeight - (shortFrame ? 70 : mobile ? 280 : 326))));
   root.style.setProperty('--board-side', `${side}px`);
   requestAnimationFrame(fitLevelTitle);
   const currentBoard = board;

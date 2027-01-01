@@ -47,6 +47,19 @@ npm run build   # 生成静态站点到 dist/
 构建产物为使用相对路径的静态站点，可部署到任意目录。字体已内嵌，不依赖 CDN。
 安装 `ffmpeg` 时测试会额外解码美术做像素检查，否则跳过这些检查。
 
+## iPhone 和 iPad 应用
+
+`ios/` 是 Capacitor 工程，支持 iOS 16.4 及以上。需要装有 Xcode 的 Mac，不使用 CocoaPods。
+
+```sh
+npm run ios:sync    # 构建游戏并复制到 ios/
+npm run ios:open    # 在 Xcode 中打开，可在模拟器或 iPhone 上运行
+APPLE_TEAM_ID=XXXXXXXXXX BUILD_NUMBER=1 npm run ios:archive   # 在 release/ios/ 生成已签名的 .ipa
+```
+
+`ios:archive` 需要在 Xcode 中登录付费的 Apple 开发者账号。每次上传都要增大 `BUILD_NUMBER`，
+并用 Apple 的 Transporter 应用上传 `.ipa`。版本号是 Xcode 工程中的 `MARKETING_VERSION`。
+
 ## 项目结构
 
 | 路径 | 用途 |

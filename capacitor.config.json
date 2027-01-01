@@ -2,5 +2,12 @@
   "appId": "com.mynewwish.bearbright",
   "appName": "Bear Bright",
   "webDir": "dist",
-  "android": { "backgroundColor": "#eaf5ff" }
+  "android": {
+    "backgroundColor": "#eaf5ff",
+    "includePlugins": []
+  },
+  "ios": {
+    "backgroundColor": "#eaf5ff",
+    "scrollEnabled": false
+  }
 }

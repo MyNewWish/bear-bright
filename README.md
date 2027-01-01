@@ -55,6 +55,19 @@ The build is a static site with relative asset URLs, so it can be hosted from an
 Fonts are embedded and nothing loads from a CDN. If `ffmpeg` is installed, the tests also
 decode the artwork for pixel checks; otherwise those checks are skipped.
 
+## iPhone and iPad app
+
+The `ios/` folder is a Capacitor project for iOS 16.4 and later. It needs a Mac with Xcode; CocoaPods is not used.
+
+```sh
+npm run ios:sync    # build the game and copy it into ios/
+npm run ios:open    # open in Xcode, to run on a simulator or an iPhone
+APPLE_TEAM_ID=XXXXXXXXXX BUILD_NUMBER=1 npm run ios:archive   # signed .ipa in release/ios/
+```
+
+`ios:archive` needs a paid Apple Developer account signed in to Xcode. Raise `BUILD_NUMBER` for every upload,
+and upload the `.ipa` with Apple's Transporter app. The version is `MARKETING_VERSION` in the Xcode project.
+
 ## Project layout
 
 | Path | Purpose |

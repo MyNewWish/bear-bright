@@ -34,6 +34,8 @@ they report skips when it is absent.
 | Ports, connectivity and star scoring | `src/game/rules.ts` |
 | Rotations, undo, hints and screen state | `src/game/session.ts` |
 | Progress, settings and unlocked skins | `src/game/save.ts` |
+| Native copy of the save in the iOS app | `src/native-save.ts` |
+| iPhone and iPad project, App Store build | `ios/`, `scripts/ios-archive.mjs` |
 | SAT-based hint search | `src/game/solver.ts`, `src/solver.worker.ts` |
 | Phaser board, input and animation | `src/board.ts` |
 | DOM interface, dialogs and responsive layout | `src/main.ts`, `src/style.css` |
